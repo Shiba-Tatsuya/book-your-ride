@@ -1,0 +1,18 @@
+export const images = {
+  adaptiveIcon: require("@/assets/images/adaptive-icon.png"),
+  check: require("@/assets/images/check.png"),
+  favicon: require("@/assets/images/favicon.png"),
+  getStarted: require("@/assets/images/get-started.png"),
+  icon: require("@/assets/images/icon.png"),
+  message: require("@/assets/images/message.png"),
+  noResult: require("@/assets/images/no-result.png"),
+  onboarding1: require("@/assets/images/onboarding1.png"),
+  onboarding2: require("@/assets/images/onboarding2.png"),
+  onboarding3: require("@/assets/images/onboarding3.png"),
+  partialReactLogo: require("@/assets/images/partial-react-logo.png"),
+  reactLogo: require("@/assets/images/react-logo.png"),
+  reactLogo2x: require("@/assets/images/react-logo@2x.png"),
+  reactLogo3x: require("@/assets/images/react-logo@3x.png"),
+  signupCar: require("@/assets/images/signup-car.png"),
+  splash: require("@/assets/images/splash.png"),
+};

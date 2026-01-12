@@ -1,0 +1,42 @@
+import axios, { AxiosRequestConfig } from "axios";
+import { useCallback, useEffect, useState } from "react";
+
+export const fetchAPI = async (url: string, options?: AxiosRequestConfig) => {
+  try {
+    const response = await axios.request({
+      url,
+      baseURL: process.env.EXPO_PUBLIC_API_URL,
+      ...options,
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Fetch error:", JSON.stringify(error, null, 2));
+    return null;
+  }
+};
+
+export const useFetch = <T>(url: string, options?: AxiosRequestConfig) => {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchData = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const result = await fetchAPI(url, options);
+      setData(result.data);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }, [url, options]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  return { data, loading, error, refetch: fetchData };
+};
